@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Farm Bot</title>
+</head>
+<body>
+  <h2>Farm Bot Control</h2>
+
+  <h3>Crops</h3>
+  <button onclick="startCrops()">Start</button>
+  <button onclick="stopCrops()">Stop</button>
+
+  <br><br>
+
+  <input id="interval" type="number" placeholder="minutes">
+  <button onclick="setInterval()">Set Interval</button>
+
+  <h3>Kitchen</h3>
+  <button onclick="startKitchen()">Start</button>
+  <button onclick="stopKitchen()">Stop</button>
+
+  <script>
+    const API = "https://YOUR-FLY-APP.fly.dev"; // change later
+
+    function startCrops() {
+      fetch(API + "/crops/start", {method:"POST"});
+    }
+
+    function stopCrops() {
+      fetch(API + "/crops/stop", {method:"POST"});
+    }
+
+    function setInterval() {
+      const m = document.getElementById('interval').value;
+      fetch(API + "/crops/interval", {
+        method:"POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ ms: m * 60000 })
+      });
+    }
+
+    function startKitchen() {
+      fetch(API + "/kitchen/start", {method:"POST"});
+    }
+
+    function stopKitchen() {
+      fetch(API + "/kitchen/stop", {method:"POST"});
+    }
+  </script>
+</body>
+</html>
